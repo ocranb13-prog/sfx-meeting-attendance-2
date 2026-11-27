@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Meeting attendance</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="loader" aria-label="Loading"><img src="/img/logo.png" alt=""><div class="spin"></div></div>
+  <div class="center-page">
+    <div class="panel" id="panel">
+      <img id="logo" class="logo" src="/img/logo.png" alt="Hospital logo">
+      <h1 id="hospital">Meeting attendance</h1>
+      <p class="sub">Record your attendance</p>
+
+      <div id="loading" class="muted" style="text-align:center">Loading meeting...</div>
+      <div id="error" class="form-error hidden" role="alert"></div>
+
+      <div id="meeting" class="meeting-box hidden"></div>
+
+      <form id="form" class="hidden" novalidate>
+        <div class="field"><label for="fullName">Name</label>
+          <input id="fullName" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
+        <div class="field"><label for="department">Unit</label>
+          <select id="department" required></select></div>
+        <div class="field"><label for="grade">Grade</label>
+          <input id="grade" maxlength="60" placeholder="e.g. Staff Nurse, Medical Officer" required></div>
+        <div class="field"><label for="institution" id="institution-label">Name of institution (if you are not hospital staff)</label>
+          <input id="institution" maxlength="100" placeholder="Leave blank if you work here"></div>
+
+        <label>Sign below with your finger</label>
+        <div class="sig-wrap"><canvas id="sig" aria-label="Signature box"></canvas></div>
+        <button class="btn secondary" id="sig-clear" type="button" style="margin:8px 0 12px">Clear signature</button>
+        <button class="btn" id="submit" type="submit">Submit attendance</button>
+      </form>
+
+      <div id="success" class="hidden">
+        <div class="success-mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <p class="success-title">ATTENDANCE RECORDED SUCCESSFULLY</p>
+        <dl class="confirm-card">
+          <dt>Name</dt><dd id="s-name"></dd>
+          <dt>Unit</dt><dd id="s-dept"></dd>
+          <dt>Grade</dt><dd id="s-grade"></dd>
+          <div id="s-inst-box"><dt>Institution</dt><dd id="s-inst"></dd></div>
+          <dt>Meeting</dt><dd id="s-meeting"></dd>
+          <dt>Meeting date</dt><dd id="s-date"></dd>
+          <dt>Attendance time</dt><dd id="s-time"></dd>
+        </dl>
+        <p class="muted small" style="text-align:center;margin-bottom:0">You can now close this page.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/js/attend.js"></script>
+</body>
+</html>
